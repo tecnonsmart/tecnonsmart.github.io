@@ -4,145 +4,388 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TecnOnSmart — Todas las ofertas</title>
-<meta name="description" content="Todas las ofertas de Amazon de TecnOnSmart en un solo sitio: gadgets con IA, sin humo.">
+<meta name="description" content="Todas las ofertas de Amazon de TecnOnSmart en un solo sitio: gadgets con IA, sin humo. Una oferta cada día, con su nota honesta.">
 <style>
-  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:24px 16px 48px}
-  main{max-width:480px;margin:0 auto}
-  h1{font-size:22px;margin:8px 0 4px}
-  p.sub{color:#94a3b8;margin:0 0 8px;font-size:14px}
-  p.updated{color:#64748b;margin:0 0 24px;font-size:12px}
-  a.card{display:block;background:#1e293b;border:1px solid #334155;border-radius:14px;padding:16px;margin:0 0 12px;color:#f8fafc;text-decoration:none}
-  a.card:hover{border-color:#f59e0b}
-  a.card.today{border-color:#f59e0b;background:#243349}
-  .tag{display:inline-block;background:#f59e0b;color:#0f172a;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;margin-bottom:6px}
-  .name{font-weight:700;font-size:16px}
-  .price{color:#fbbf24;font-weight:700;margin-top:2px}
-  .note{color:#94a3b8;font-size:13px;margin-top:2px}
-  footer{color:#64748b;font-size:12px;margin-top:28px;line-height:1.5}
+  :root{--navy:#0f172a;--navy2:#1e293b;--amber:#f59e0b;--amber2:#fbbf24;--red:#e2001a;--bg:#f4f6f9;--card:#fff;--ink:#14202e;--mut:#5b6b7c;--line:#e3e9f0;--green:#0a7d42}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  a{text-decoration:none;color:inherit}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+
+  /* Cabecera tienda */
+  header.top{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 14px rgba(15,23,42,.35)}
+  .topbar{display:flex;align-items:center;gap:14px;padding:12px 0}
+  .logo{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+  .logo img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--amber)}
+  .logo .brand{font-size:22px;font-weight:800;letter-spacing:-.5px;line-height:1}
+  .logo .brand span{color:var(--amber2)}
+  .logo .claim{font-size:11px;color:#94a3b8;margin-top:3px}
+  .search{flex:1;display:flex;background:#fff;border-radius:999px;overflow:hidden;max-width:560px;margin-left:auto}
+  .search input{flex:1;border:0;outline:0;padding:11px 16px;font-size:15px;color:var(--ink);min-width:0}
+  .search button{border:0;background:var(--amber);color:var(--navy);font-weight:800;padding:0 20px;font-size:15px;cursor:pointer}
+  .socials{display:flex;gap:8px;flex:0 0 auto}
+  .socials a{font-size:12px;font-weight:700;border:1px solid #334155;border-radius:999px;padding:7px 12px;color:#e2e8f0}
+  .socials a:hover{border-color:var(--amber);color:var(--amber2)}
+  nav.cats{background:var(--navy2)}
+  nav.cats .wrap{display:flex;gap:22px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+  nav.cats a{color:#cbd5e1;font-size:13px;font-weight:600;white-space:nowrap}
+  nav.cats a:hover{color:var(--amber2)}
+
+  /* Hero oferta de hoy */
+  .hero{margin:22px 0 8px;background:linear-gradient(120deg,var(--navy) 55%,#27354d);border-radius:20px;color:#fff;overflow:hidden;display:grid;grid-template-columns:1.15fr .85fr}
+  .hero .txt{padding:34px 36px}
+  .pill{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:800;letter-spacing:.6px;border-radius:999px;padding:5px 12px;text-transform:uppercase}
+  .hero h1{font-size:clamp(26px,4vw,40px);line-height:1.12;margin:14px 0 10px;letter-spacing:-.5px}
+  .hero p{color:#cbd5e1;font-size:15px;line-height:1.55;max-width:52ch}
+  .hero .prices{display:flex;align-items:baseline;gap:12px;margin:20px 0 4px;flex-wrap:wrap}
+  .hero .now{font-size:44px;font-weight:800;color:var(--amber2);letter-spacing:-1px}
+  .hero .was{font-size:17px;color:#94a3b8;text-decoration:line-through}
+  .hero .save{background:var(--green);color:#fff;font-weight:800;font-size:13px;border-radius:8px;padding:4px 9px}
+  .hero .fine{font-size:12px;color:#7d8ea3;margin-bottom:20px}
+  .btn{display:inline-block;background:var(--amber);color:var(--navy);font-weight:800;font-size:16px;border-radius:12px;padding:14px 26px;box-shadow:0 6px 18px rgba(245,158,11,.35)}
+  .btn:hover{background:var(--amber2)}
+  .hero .pic{position:relative;min-height:320px}
+  .hero .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .updated{color:var(--mut);font-size:12.5px;margin:14px 2px 0}
+
+  /* Rejilla de productos */
+  h2.sec{font-size:24px;letter-spacing:-.4px;margin:34px 0 4px}
+  p.secsub{color:var(--mut);font-size:14px;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,32,46,.13)}
+  .card .ph{position:relative;aspect-ratio:4/3.4;overflow:hidden;background:#e9eef4}
+  .card .ph img{width:100%;height:100%;object-fit:cover}
+  .badge{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-weight:800;font-size:13px;border-radius:8px;padding:4px 9px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+  .badge.min{background:var(--green)}
+  .badge.today{background:var(--amber);color:var(--navy)}
+  .card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card .day{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--mut)}
+  .card h3{font-size:16.5px;line-height:1.3}
+  .card .note{font-size:13px;color:var(--mut);line-height:1.5;flex:1}
+  .card .prices{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-top:4px}
+  .card .now{font-size:26px;font-weight:800;letter-spacing:-.5px}
+  .card .was{color:var(--mut);text-decoration:line-through;font-size:14px}
+  .card .extra{font-size:12px;color:var(--green);font-weight:700}
+  .card .buy{margin-top:10px;text-align:center;background:var(--navy);color:#fff;font-weight:800;border-radius:10px;padding:12px;font-size:15px}
+  .card .buy:hover{background:var(--amber);color:var(--navy)}
+  .noresult{display:none;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--mut)}
+
+  /* Desmontados */
+  .timo{background:#fff7ed;border:1px solid #fed7aa;border-radius:20px;padding:8px 22px 24px;margin-top:44px}
+  .timo h2{color:#9a3412}
+  .timo .card{border-color:#fed7aa}
+  .timo .badge{background:#9a3412}
+  .timo .buy{background:#fff;color:#9a3412;border:2px solid #fdba74}
+  .timo .buy:hover{background:#ffedd5;color:#9a3412}
+
+  footer{background:var(--navy);color:#94a3b8;margin-top:52px;padding:34px 0 40px;font-size:13px;line-height:1.65}
+  footer .brand{color:#fff;font-size:18px;font-weight:800;margin-bottom:8px}
+  footer .brand span{color:var(--amber2)}
+  footer a{color:#e2e8f0;font-weight:600}
+  footer a:hover{color:var(--amber2)}
+  .flinks{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
+
+  @media(max-width:760px){
+    .socials{display:none}
+    .topbar{flex-wrap:wrap}
+    .search{order:3;flex-basis:100%;max-width:none;margin-left:0}
+    .hero{grid-template-columns:1fr}
+    .hero .pic{min-height:250px;order:-1}
+    .hero .txt{padding:24px 22px 28px}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+    .card .now{font-size:21px}
+    .card h3{font-size:14.5px}
+    .timo{padding:4px 14px 18px}
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>TecnOnSmart 🤖</h1>
-  <p class="sub">Tech inteligente, sin humo. Una oferta de Amazon cada día — aquí quedan todas, de la más reciente a la primera.</p>
-  <p class="updated">Precios re-verificados el 27 dic 2026 · manda siempre el precio que veas en Amazon</p>
 
-  <a class="card today" href="https://www.amazon.es/dp/B0CXMC73YV?tag=tecnonsmart0e-21">
-    <span class="tag">OFERTA DE HOY</span>
-    <div class="name">Shark StainStriker PX200EUT</div>
-    <div class="price">90,04 € · venía de 129-167 € · mínimo en 30 días</div>
-    <div class="note">Día 16 · 27 dic 2026 · limpiatapicerías portátil de 450 W con 5 accesorios que inyecta, aspira y deja la mancha casi seca · va con cable, no apta para alfombras de lana y las soluciones de recambio son un gasto futuro</div>
-  </a>
+<header class="top">
+  <div class="wrap topbar">
+    <a class="logo" href="#">
+      <img src="img/teo.jpg" alt="Teo, presentador de TecnOnSmart">
+      <span>
+        <span class="brand">Tecn<span>On</span>Smart</span>
+        <div class="claim">Tech inteligente, sin humo 🤖</div>
+      </span>
+    </a>
+    <form class="search" onsubmit="return false">
+      <input id="q" type="search" placeholder="Busca una oferta: cámara, dron, auriculares…" aria-label="Buscar ofertas">
+      <button type="submit" aria-label="Buscar">Buscar</button>
+    </form>
+    <div class="socials">
+      <a href="https://www.instagram.com/tecnonsmart">Instagram</a>
+      <a href="https://www.tiktok.com/@tecnonsmart">TikTok</a>
+      <a href="https://youtube.com/@TecnOnSmart?si=ekG-q5UdIwTTmkhP">YouTube</a>
+    </div>
+  </div>
+  <nav class="cats">
+    <div class="wrap">
+      <a href="#hoy">⭐ Oferta de hoy</a>
+      <a href="#ofertas">Todas las ofertas</a>
+      <a href="#ofertas">Hogar inteligente</a>
+      <a href="#ofertas">Audio</a>
+      <a href="#ofertas">Imagen y sonido</a>
+      <a href="#desmontados">🔎 Oferta o Timo</a>
+    </div>
+  </nav>
+</header>
 
-  <a class="card" href="https://www.amazon.es/dp/B095CLQ1PT?tag=tecnonsmart0e-21">
-    <div class="name">Tapo C210 2K</div>
-    <div class="price">22,99 € · antes 39,90 € · iguala su mínimo histórico</div>
-    <div class="note">Día 15 · 26 dic 2026 · cámara 360° 2K que sigue el movimiento y guarda en microSD sin cuota · interior, enchufada y solo WiFi 2,4 GHz; la nube es opcional de pago</div>
-  </a>
+<main class="wrap">
 
-  <a class="card" href="https://www.amazon.es/dp/B0D2HKCMBP?tag=tecnonsmart0e-21">
-    <div class="name">Shokz OpenRun Pro 2 (estándar, negro)</div>
-    <div class="price">149,00 € · antes 199,00 €</div>
-    <div class="note">Día 14 · 25 dic 2026 · auriculares de conducción ósea con el oído abierto, hasta 12 h e IP55 · IP55 es sudor y lluvia ligera, no nadar, y sin cancelación activa: están hechos para oír el entorno</div>
-  </a>
+  <!-- OFERTA DE HOY -->
+  <section class="hero" id="hoy">
+    <div class="txt">
+      <span class="pill">Oferta de hoy · Día 16</span>
+      <h1>Shark StainStriker PX200EUT</h1>
+      <p>Limpiatapicerías portátil de 450 W con 5 accesorios que inyecta, aspira y deja la mancha casi seca. Va con cable, no apta para alfombras de lana y las soluciones de recambio son un gasto futuro.</p>
+      <div class="prices">
+        <span class="now">90,04 €</span>
+        <span class="was">venía de 129-167 €</span>
+        <span class="save">Mínimo en 30 días</span>
+      </div>
+      <div class="fine">27 dic 2026 · precio comprobado hoy; manda siempre el que veas en Amazon</div>
+      <a class="btn" href="https://www.amazon.es/dp/B0CXMC73YV?tag=tecnonsmart0e-21">Ver en Amazon →</a>
+    </div>
+    <div class="pic"><img src="img/shark.jpg" alt="Shark StainStriker PX200EUT"></div>
+  </section>
+  <p class="updated">Precios re-verificados el 27 dic 2026 · una oferta de Amazon cada día, y aquí quedan todas, de la más reciente a la primera.</p>
 
-  <a class="card" href="https://www.amazon.es/dp/B07FTPX71F?tag=tecnonsmart0e-21">
-    <div class="name">DJI Neo (sin mando, 1 batería)</div>
-    <div class="price">136 € · antes 169 €</div>
-    <div class="note">Día 13 · 24 dic 2026 · despega de tu mano, te sigue solo y graba en 4K · sin mando (alcance por app ~50 m), autonomía real ~10 min, sin evitación de obstáculos y registro gratuito de operador en AESA obligatorio en España</div>
-  </a>
+  <h2 class="sec" id="ofertas">Todas las ofertas</h2>
+  <p class="secsub">Cada tarjeta lleva su nota honesta: lo bueno y lo que hay que saber antes de comprar.</p>
 
-  <a class="card" href="https://www.amazon.es/dp/B0H4H1SZ8K?tag=tecnonsmart0e-21">
-    <div class="name">Xiaomi REDMI Note 17 5G (6+128 GB, Negro)</div>
-    <div class="price">239,90 € · precio mínimo histórico · media reciente 290,98 €</div>
-    <div class="note">Día 11 · 21 dic 2026 · batería de 7.700 mAh y AMOLED de 6,99" · sin cargador en la caja y procesador de gama de entrada-media</div>
-  </a>
+  <div class="grid" id="grid">
 
-  <a class="card" href="https://www.amazon.es/dp/B0G4SM81G1?tag=tecnonsmart0e-21">
-    <div class="name">Kindle 2026 (morado ube, con publicidad)</div>
-    <div class="price">124,00 € · iguala su precio mínimo histórico</div>
-    <div class="note">Día 10 · 21 dic 2026 · publicidad solo en la pantalla de bloqueo · sin luz cálida ni resistencia al agua; para eso, el Paperwhite a 209 €</div>
-  </a>
+    <article class="card" data-name="shark stainstriker limpiatapicerias limpieza sofa coche">
+      <div class="ph"><img src="img/shark.jpg" alt="Shark StainStriker PX200EUT" loading="lazy"><span class="badge today">OFERTA DE HOY</span></div>
+      <div class="body">
+        <span class="day">Día 16 · 27 dic 2026</span>
+        <h3>Shark StainStriker PX200EUT</h3>
+        <p class="note">Limpiatapicerías portátil de 450 W con 5 accesorios que inyecta, aspira y deja la mancha casi seca · va con cable, no apta para alfombras de lana y las soluciones de recambio son un gasto futuro</p>
+        <div class="prices"><span class="now">90,04 €</span><span class="was">129-167 €</span><span class="extra">Mínimo en 30 días</span></div>
+        <a class="buy" href="https://www.amazon.es/dp/B0CXMC73YV?tag=tecnonsmart0e-21">Ver en Amazon</a>
+      </div>
+    </article>
 
-  <a class="card" href="https://www.amazon.es/dp/B0GSH6FCBN?tag=tecnonsmart0e-21">
-    <div class="name">Amazon Fire TV Stick 4K (2026)</div>
-    <div class="price">29,67 € · antes 74,99 € · precio mínimo histórico</div>
-    <div class="note">Día 9 · 19 dic 2026 · 4K con Alexa+, se alimenta del USB de la tele · sin Dolby Vision y con Vega OS (solo apps de la tienda); si tu tele es Dolby Vision, el 4K Plus a 37,99 € encaja mejor</div>
-  </a>
+    <article class="card" data-name="tapo c210 camara wifi 360 mascotas seguridad">
+      <div class="ph"><img src="img/tapo.jpg" alt="Tapo C210 2K" loading="lazy"><span class="badge">-42%</span></div>
+      <div class="body">
+        <span class="day">Día 15 · 26 dic 2026</span>
+        <h3>Tapo C210 2K</h3>
+        <p class="note">Cámara 360° 2K que sigue el movimiento y guarda en microSD sin cuota · interior, enchufada y solo WiFi 2,4 GHz; la nube es opcional de pago</p>
+        <div class="prices"><span class="now">22,99 €</span><span class="was">39,90 €</span><span class="extra">Iguala su mínimo histórico</span></div>
+        <a class="buy" href="https://www.amazon.es/dp/B095CLQ1PT?tag=tecnonsmart0e-21">Ver en Amazon</a>
+      </div>
+    </article>
 
-  <a class="card" href="https://www.amazon.es/dp/B0GF9ZNLWM?tag=tecnonsmart0e-21">
-    <div class="name">Sony WF-1000XM6 (Negro)</div>
-    <div class="price">199,00 € · antes 299,00 €</div>
-    <div class="note">Día 8 · 18 dic 2026 · ANC adaptativa y llamadas con IA · ganadores Premios Xataka 2026</div>
-  </a>
+    <article class="card" data-name="shokz openrun pro 2 auriculares conduccion osea running deporte">
+      <div class="ph"><img src="img/shokz.jpg" alt="Shokz OpenRun Pro 2" loading="lazy"><span class="badge">-25%</span></div>
+      <div class="body">
+        <span class="day">Día 14 · 25 dic 2026</span>
+        <h3>Shokz OpenRun Pro 2 (estándar, negro)</h3>
+        <p class="note">Auriculares de conducción ósea con el oído abierto, hasta 12 h e IP55 · IP55 es sudor y lluvia ligera, no nadar, y sin cancelación activa: están hechos para oír el entorno</p>
+        <div class="prices"><span class="now">149,00 €</span><span class="was">199,00 €</span></div>
+        <a class="buy" href="https://www.amazon.es/dp/B0D2HKCMBP?tag=tecnonsmart0e-21">Ver en Amazon</a>
+      </div>
+    </article>
 
-  <a class="card" href="https://www.amazon.es/dp/B0GBXY2YKK?tag=tecnonsmart0e-21">
-    <div class="name">Cosori Dual Blaze TwinFry Compact 8,6 L (Negra)</div>
-    <div class="price">139,99 € · antes 189,99 €</div>
-    <div class="note">Día 7 · 17 dic 2026 · dos zonas con SYNC o una cesta de 8,6 L · precio actualizado el 21 dic</div>
-  </a>
+    <article class="card" data-name="dji neo dron drone 4k seguimiento">
+      <div class="ph"><img src="img/dji-neo.jpg" alt="DJI Neo" loading="lazy"><span class="badge">-20%</span></div>
+      <div class="body">
+        <span class="day">Día 13 · 24 dic 2026</span>
+        <h3>DJI Neo (sin mando, 1 batería)</h3>
+        <p class="note">Despega de tu mano, te sigue solo y graba en 4K · sin mando (alcance por app ~50 m), autonomía real ~10 min, sin evitación de obstáculos y registro gratuito de operador en AESA obligatorio en España</p>
+        <div class="prices"><span class="now">136 €</span><span class="was">169 €</span></div>
+        <a class="buy" href="https://www.amazon.es/dp/B07FTPX71F?tag=tecnonsmart0e-21">Ver en Amazon</a>
+      </div>
+    </article>
 
-  <a class="card" href="https://www.amazon.es/dp/B0CG6NR413?tag=tecnonsmart0e-21">
-    <div class="name">Garmin Vívoactive 5 (Negro)</div>
-    <div class="price">163,13 € · antes 239,99 €</div>
-    <div class="note">Día 6 · 16 dic 2026 · AMOLED, GPS y Body Battery · hasta 11 días de batería</div>
-  </a>
+    <article class="card" data-name="xiaomi redmi note 17 5g movil smartphone telefono">
+      <div class="ph"><img src="img/redmi.jpg" alt="Xiaomi REDMI Note 17 5G" loading="lazy"><span class="badge min">MÍNIMO HISTÓRICO</span></div>
+      <div class="body">
+        <span class="day">Día 11 · 21 dic 2026</span>
+        <h3>Xiaomi REDMI Note 17 5G (6+128 GB, Negro)</h3>
+        <p class="note">Batería de 7.700 mAh y AMOLED de 6,99" · sin cargador en la caja y procesador de gama de entrada-media</p>
+        <div class="prices"><span class="now">239,90 €</span><span class="extra">Media reciente 290,98 €</span></div>
+        <a class="buy" href="https://www.amazon.es/dp/B0H4H1SZ8K?tag=tecnonsmart0e-21">Ver en Amazon</a>
+      </div>
+    </article>
 
-  <a class="card" href="https://www.amazon.es/dp/B0GZZ96X7N?tag=tecnonsmart0e-21">
-    <div class="name">Roborock Qrevo 2 Pro Set (Blanco)</div>
-    <div class="price">299 € · antes 689 €</div>
-    <div class="note">Día 5 · 15 dic 2026 · aspira y friega, su base lava las mopas sola · campaña de Navidad hasta el 5 ene</div>
-  </a>
+    <article class="card" data-name="kindle 2026 ebook lector morado ube">
+      <div class="ph"><img src="img/kindle.jpg" alt="Kindle 2026 morado ube" loading="lazy"><span class="badge min">MÍNIMO HISTÓRICO</span></div>
+      <div class="body">
+        <span class="day">Día 10 · 21 dic 2026</span>
+        <h3>Kindle 2026 (morado ube, con publicidad)</h3>
+        <p class="note">Publicidad solo en la pantalla de bloqueo · sin luz cálida ni resistencia al agua; para eso, el Paperwhite a 209 €</p>
+        <div class="prices"><span class="now">124,00 €</span><span class="extra">Iguala su mínimo histórico</span></div>
+        <a class="buy" href="https://www.amazon.es/dp/B0G4SM81G1?tag=tecnonsmart0e-21">Ver en Amazon</a>
+      </div>
+    </article>
 
-  <a class="card" href="https://www.amazon.es/dp/B0CKGQ5913?tag=tecnonsmart0e-21">
-    <div class="name">Ring Intercom Audio</div>
-    <div class="price">29,99 € · antes 79,99 €</div>
-    <div class="note">Día 4 · 14 dic 2026 · abre el portal desde el móvil, sin obras · solo audio, sin cámara</div>
-  </a>
+    <article class="card" data-name="fire tv stick 4k amazon streaming television">
+      <div class="ph"><img src="img/firetv.jpg" alt="Amazon Fire TV Stick 4K" loading="lazy"><span class="badge">-60%</span></div>
+      <div class="body">
+        <span class="day">Día 9 · 19 dic 2026</span>
+        <h3>Amazon Fire TV Stick 4K (2026)</h3>
+        <p class="note">4K con Alexa+, se alimenta del USB de la tele · sin Dolby Vision y con Vega OS (solo apps de la tienda); si tu tele es Dolby Vision, el 4K Plus a 37,99 € encaja mejor</p>
+        <div class="prices"><span class="now">29,67 €</span><span class="was">74,99 €</span><span class="extra">Precio mínimo histórico</span></div>
+        <a class="buy" href="https://www.amazon.es/dp/B0GSH6FCBN?tag=tecnonsmart0e-21">Ver en Amazon</a>
+      </div>
+    </article>
 
-  <a class="card" href="https://www.amazon.es/dp/B0GFYCW8QT?tag=tecnonsmart0e-21">
-    <div class="name">Amazon Echo Time (rosa coral)</div>
-    <div class="price">104,99 € · antes 214,99 €</div>
-    <div class="note">Día 3 · 13 dic 2026 · oferta flash hasta el 29 dic</div>
-  </a>
+    <article class="card" data-name="sony wf-1000xm6 auriculares anc cancelacion ruido">
+      <div class="ph"><img src="img/sony.jpg" alt="Sony WF-1000XM6" loading="lazy"><span class="badge">-33%</span></div>
+      <div class="body">
+        <span class="day">Día 8 · 18 dic 2026</span>
+        <h3>Sony WF-1000XM6 (Negro)</h3>
+        <p class="note">ANC adaptativa y llamadas con IA · ganadores Premios Xataka 2026</p>
+        <div class="prices"><span class="now">199,00 €</span><span class="was">299,00 €</span></div>
+        <a class="buy" href="https://www.amazon.es/dp/B0GF9ZNLWM?tag=tecnonsmart0e-21">Ver en Amazon</a>
+      </div>
+    </article>
 
-  <a class="card" href="https://www.amazon.es/dp/B0GXLL6PLY?tag=tecnonsmart0e-21">
-    <div class="name">Meta Glasses Adventurer (estándar)</div>
-    <div class="price">221 € · antes 309 €</div>
-    <div class="note">Día 2 · 12 dic 2026 · variante exacta negra con lentes en marrón; precio re-verificado el 21 dic (los 262,65 € son la variante tortoise, no esta)</div>
-  </a>
+    <article class="card" data-name="cosori dual blaze twinfry freidora aire cocina">
+      <div class="ph"><img src="img/cosori.jpg" alt="Cosori Dual Blaze TwinFry Compact 8,6 L" loading="lazy"><span class="badge">-26%</span></div>
+      <div class="body">
+        <span class="day">Día 7 · 17 dic 2026</span>
+        <h3>Cosori Dual Blaze TwinFry Compact 8,6 L (Negra)</h3>
+        <p class="note">Dos zonas con SYNC o una cesta de 8,6 L · precio actualizado el 21 dic</p>
+        <div class="prices"><span class="now">139,99 €</span><span class="was">189,99 €</span></div>
+        <a class="buy" href="https://www.amazon.es/dp/B0GBXY2YKK?tag=tecnonsmart0e-21">Ver en Amazon</a>
+      </div>
+    </article>
 
-  <a class="card" href="https://www.amazon.es/dp/B0FL9PTJJZ?tag=tecnonsmart0e-21">
-    <div class="name">Amazon Alexa Tablet 8 (128 GB)</div>
-    <div class="price">139 € · antes 279,99 €</div>
-    <div class="note">Día 1 · 11 dic 2026</div>
-  </a>
+    <article class="card" data-name="garmin vivoactive 5 reloj smartwatch deporte gps">
+      <div class="ph"><img src="img/garmin.jpg" alt="Garmin Vívoactive 5" loading="lazy"><span class="badge">-32%</span></div>
+      <div class="body">
+        <span class="day">Día 6 · 16 dic 2026</span>
+        <h3>Garmin Vívoactive 5 (Negro)</h3>
+        <p class="note">AMOLED, GPS y Body Battery · hasta 11 días de batería</p>
+        <div class="prices"><span class="now">163,13 €</span><span class="was">239,99 €</span></div>
+        <a class="buy" href="https://www.amazon.es/dp/B0CG6NR413?tag=tecnonsmart0e-21">Ver en Amazon</a>
+      </div>
+    </article>
 
-  <a class="card" href="https://youtube.com/@TecnOnSmart?si=ekG-q5UdIwTTmkhP">
-    <div class="name">TecnOnSmart en YouTube</div>
-    <div class="note">El canal en vídeo</div>
-  </a>
+    <article class="card" data-name="roborock qrevo 2 pro robot aspirador friega">
+      <div class="ph"><img src="img/roborock.jpg" alt="Roborock Qrevo 2 Pro" loading="lazy"><span class="badge">-57%</span></div>
+      <div class="body">
+        <span class="day">Día 5 · 15 dic 2026</span>
+        <h3>Roborock Qrevo 2 Pro Set (Blanco)</h3>
+        <p class="note">Aspira y friega, su base lava las mopas sola · campaña de Navidad hasta el 5 ene</p>
+        <div class="prices"><span class="now">299 €</span><span class="was">689 €</span></div>
+        <a class="buy" href="https://www.amazon.es/dp/B0GZZ96X7N?tag=tecnonsmart0e-21">Ver en Amazon</a>
+      </div>
+    </article>
 
-  <h2 style="color:#f59e0b;font-size:1.05rem;margin:1.6rem 0 .4rem;">🔎 Desmontados en Oferta o Timo</h2>
-  <p style="color:#94a3b8;font-size:.85rem;margin:0 0 .8rem;">Productos que hemos desmontado en la serie. No los recomendamos: el enlace está solo por si quieres ver la ficha.</p>
+    <article class="card" data-name="ring intercom audio portal telefonillo">
+      <div class="ph"><img src="img/ring.jpg" alt="Ring Intercom Audio" loading="lazy"><span class="badge">-63%</span></div>
+      <div class="body">
+        <span class="day">Día 4 · 14 dic 2026</span>
+        <h3>Ring Intercom Audio</h3>
+        <p class="note">Abre el portal desde el móvil, sin obras · solo audio, sin cámara</p>
+        <div class="prices"><span class="now">29,99 €</span><span class="was">79,99 €</span></div>
+        <a class="buy" href="https://www.amazon.es/dp/B0CKGQ5913?tag=tecnonsmart0e-21">Ver en Amazon</a>
+      </div>
+    </article>
 
-  <a class="card" href="https://www.amazon.es/dp/B09J4CXW6T?tag=tecnonsmart0e-21">
-    <div class="name">⚠️ Linterna Shadowhawk «1.000.000 de lúmenes» — NO recomendado</div>
-    <div class="price">28,99 € · su LED da 4.292 lm</div>
-    <div class="note">Oferta o Timo · 18 dic 2026 · veredicto: timo en el cartel</div>
-  </a>
+    <article class="card" data-name="echo time despertador altavoz alexa rosa">
+      <div class="ph"><img src="img/echo-time.jpg" alt="Amazon Echo Time rosa coral" loading="lazy"><span class="badge">-51%</span></div>
+      <div class="body">
+        <span class="day">Día 3 · 13 dic 2026</span>
+        <h3>Amazon Echo Time (rosa coral)</h3>
+        <p class="note">Oferta flash hasta el 29 dic</p>
+        <div class="prices"><span class="now">104,99 €</span><span class="was">214,99 €</span></div>
+        <a class="buy" href="https://www.amazon.es/dp/B0GFYCW8QT?tag=tecnonsmart0e-21">Ver en Amazon</a>
+      </div>
+    </article>
 
-  <a class="card" href="https://www.amazon.es/dp/B0DZXBB61F?tag=tecnonsmart0e-21">
-    <div class="name">⚠️ Mini proyector «4K» HY300Pro — NO recomendado</div>
-    <div class="price">48,00 € · es 720p, no 4K</div>
-    <div class="note">Oferta o Timo · 15 dic 2026 · veredicto: timo en el cartel</div>
-  </a>
+    <article class="card" data-name="meta glasses adventurer gafas ia">
+      <div class="ph"><img src="img/meta-glasses.jpg" alt="Meta Glasses Adventurer" loading="lazy"><span class="badge">-28%</span></div>
+      <div class="body">
+        <span class="day">Día 2 · 12 dic 2026</span>
+        <h3>Meta Glasses Adventurer (estándar)</h3>
+        <p class="note">Variante exacta negra con lentes en marrón; precio re-verificado el 21 dic (los 262,65 € son la variante tortoise, no esta)</p>
+        <div class="prices"><span class="now">221 €</span><span class="was">309 €</span></div>
+        <a class="buy" href="https://www.amazon.es/dp/B0GXLL6PLY?tag=tecnonsmart0e-21">Ver en Amazon</a>
+      </div>
+    </article>
 
-  <footer>
-    Enlaces de afiliado de Amazon: a ti te cuesta lo mismo y ayudas al canal.
-    Los precios son los comprobados en la fecha indicada y pueden variar; si Amazon muestra otro precio, ese es el válido.
-    Antes de comprar el Ring Intercom Audio, comprueba la compatibilidad de tu telefonillo en el comprobador de Ring.
-  </footer>
+    <article class="card" data-name="alexa tablet 8 amazon tablet">
+      <div class="ph"><img src="img/alexa-tablet.jpg" alt="Amazon Alexa Tablet 8" loading="lazy"><span class="badge">-50%</span></div>
+      <div class="body">
+        <span class="day">Día 1 · 11 dic 2026</span>
+        <h3>Amazon Alexa Tablet 8 (128 GB)</h3>
+        <p class="note">La primera oferta del canal</p>
+        <div class="prices"><span class="now">139 €</span><span class="was">279,99 €</span></div>
+        <a class="buy" href="https://www.amazon.es/dp/B0FL9PTJJZ?tag=tecnonsmart0e-21">Ver en Amazon</a>
+      </div>
+    </article>
+
+  </div>
+  <div class="noresult" id="noresult">Ninguna oferta coincide con esa búsqueda. Prueba con «cámara», «dron» o «auriculares».</div>
+
+  <!-- DESMONTADOS -->
+  <section class="timo" id="desmontados">
+    <h2 class="sec">🔎 Desmontados en Oferta o Timo</h2>
+    <p class="secsub">Productos que hemos desmontado en la serie. <strong>No los recomendamos</strong>: el enlace está solo por si quieres ver la ficha.</p>
+    <div class="grid">
+
+      <article class="card" data-name="shadowhawk linterna lumenes oferta o timo">
+        <div class="ph"><img src="img/shadowhawk.jpg" alt="Linterna Shadowhawk" loading="lazy"><span class="badge">⚠️ NO RECOMENDADO</span></div>
+        <div class="body">
+          <span class="day">Oferta o Timo · 18 dic 2026</span>
+          <h3>Linterna Shadowhawk «1.000.000 de lúmenes»</h3>
+          <p class="note">Veredicto: timo en el cartel · su LED da 4.292 lm, no un millón</p>
+          <div class="prices"><span class="now">28,99 €</span></div>
+          <a class="buy" href="https://www.amazon.es/dp/B09J4CXW6T?tag=tecnonsmart0e-21">Ver la ficha (no recomendado)</a>
+        </div>
+      </article>
+
+      <article class="card" data-name="hy300pro mini proyector 4k oferta o timo">
+        <div class="ph"><img src="img/hy300pro.jpg" alt="Mini proyector HY300Pro" loading="lazy"><span class="badge">⚠️ NO RECOMENDADO</span></div>
+        <div class="body">
+          <span class="day">Oferta o Timo · 15 dic 2026</span>
+          <h3>Mini proyector «4K» HY300Pro</h3>
+          <p class="note">Veredicto: timo en el cartel · es 720p, no 4K</p>
+          <div class="prices"><span class="now">48,00 €</span></div>
+          <a class="buy" href="https://www.amazon.es/dp/B0DZXBB61F?tag=tecnonsmart0e-21">Ver la ficha (no recomendado)</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
 </main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">Tecn<span>On</span>Smart</div>
+    <div>Tech inteligente, sin humo. Una oferta de Amazon cada día, con Teo en vídeo y la nota honesta de cada producto.</div>
+    <div class="flinks">
+      <a href="https://www.instagram.com/tecnonsmart">Instagram @tecnonsmart</a>
+      <a href="https://www.tiktok.com/@tecnonsmart">TikTok @tecnonsmart</a>
+      <a href="https://youtube.com/@TecnOnSmart?si=ekG-q5UdIwTTmkhP">YouTube @TecnOnSmart</a>
+    </div>
+    <div>Enlaces de afiliado de Amazon: a ti te cuesta lo mismo y ayudas al canal.
+    Los precios son los comprobados en la fecha indicada y pueden variar; si Amazon muestra otro precio, ese es el válido.
+    Antes de comprar el Ring Intercom Audio, comprueba la compatibilidad de tu telefonillo en el comprobador de Ring.</div>
+  </div>
+</footer>
+
+<script>
+  var q=document.getElementById('q'),cards=document.querySelectorAll('.card'),none=document.getElementById('noresult');
+  function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+  q.addEventListener('input',function(){
+    var t=norm(q.value.trim()),shown=0;
+    cards.forEach(function(c){
+      var hit=!t||norm(c.dataset.name+' '+c.textContent).indexOf(t)>-1;
+      c.style.display=hit?'':'none'; if(hit)shown++;
+    });
+    none.style.display=shown?'none':'block';
+  });
+</script>
 </body>
 </html>
